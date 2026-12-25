@@ -44,15 +44,15 @@ def test_config_rejects_invalid_controls(bad):
 def test_invalid_events_cannot_silently_change_history():
     memory = Memory(MemoryConfig(episodic=True))
     memory.observe("ok", 3, "lab")
-    for args in [
-        (" ", 4, "lab"),
-        ("x", 3, ""),
-        ("x", 1, "lab"),
-        ("x", 5, "lab", "mystery"),
+    for text, step, source, kind, importance in [
+        (" ", 4, "lab", "observation", 0.5),
+        ("x", 3, "", "observation", 0.5),
+        ("x", 1, "lab", "observation", 0.5),
+        ("x", 5, "lab", "mystery", 0.5),
         ("x", 4, "lab", "outcome", float("inf")),
     ]:
         with pytest.raises(ValueError):
-            memory.observe(*args)
+            memory.observe(text, step, source, kind, importance)
     with pytest.raises(ValueError):
         memory.observe("x", 4, "lab", confidence=-0.1)
     with pytest.raises(ValueError):
