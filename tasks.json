@@ -1,0 +1,168 @@
+[
+  {
+    "id": "F",
+    "agent": "lead",
+    "dependencies": [],
+    "status": "verified",
+    "acceptance": "Locked install, build, offline Inspect smoke, CI and engineering protocol",
+    "review": {
+      "reviewer": "methods",
+      "rubric": [
+        25,
+        18,
+        15,
+        14,
+        9,
+        10,
+        5
+      ],
+      "total": 96
+    },
+    "tests": [
+      "1 passed, locked fresh sync, build, lint, type check, pip-audit clean"
+    ],
+    "commit": null,
+    "integration": "approved",
+    "limitations": [
+      "Common secret patterns only"
+    ]
+  },
+  {
+    "id": "U",
+    "agent": "audit",
+    "dependencies": [],
+    "status": "active",
+    "acceptance": "Pin upstream license and tag, exercise representative upstream tests",
+    "review": null,
+    "tests": [],
+    "commit": null,
+    "integration": "pending",
+    "limitations": []
+  },
+  {
+    "id": "R",
+    "agent": "research",
+    "dependencies": [],
+    "status": "active",
+    "acceptance": "Verify literature, code and dataset rights, methodological cautions",
+    "review": null,
+    "tests": [],
+    "commit": null,
+    "integration": "pending",
+    "limitations": []
+  },
+  {
+    "id": "H",
+    "agent": "methods",
+    "dependencies": [],
+    "status": "active",
+    "acceptance": "Check publisher license and numeric human benchmark transcription",
+    "review": null,
+    "tests": [],
+    "commit": null,
+    "integration": "pending",
+    "limitations": []
+  },
+  {
+    "id": "K",
+    "agent": "lead",
+    "dependencies": [
+      "F",
+      "U"
+    ],
+    "status": "planned",
+    "acceptance": "Bounded Inspect execution, opt-in providers, sanitized telemetry and offline double",
+    "review": null,
+    "tests": [],
+    "commit": null,
+    "integration": "pending",
+    "limitations": []
+  },
+  {
+    "id": "M",
+    "agent": "research",
+    "dependencies": [
+      "R"
+    ],
+    "status": "planned",
+    "acceptance": "Working, episodic, semantic and procedural memory, retrieval and consolidation",
+    "review": null,
+    "tests": [],
+    "commit": null,
+    "integration": "pending",
+    "limitations": []
+  },
+  {
+    "id": "G",
+    "agent": "audit",
+    "dependencies": [
+      "U"
+    ],
+    "status": "planned",
+    "acceptance": "Hierarchical goals, revision, attention, confidence, affect and verification",
+    "review": null,
+    "tests": [],
+    "commit": null,
+    "integration": "pending",
+    "limitations": []
+  },
+  {
+    "id": "S",
+    "agent": "methods",
+    "dependencies": [
+      "H"
+    ],
+    "status": "planned",
+    "acceptance": "Behavioral adapter, separate human agreement, cluster-aware inference and Holm",
+    "review": null,
+    "tests": [],
+    "commit": null,
+    "integration": "pending",
+    "limitations": []
+  },
+  {
+    "id": "X",
+    "agent": "lead",
+    "dependencies": [
+      "K",
+      "M",
+      "G",
+      "S"
+    ],
+    "status": "planned",
+    "acceptance": "Runnable A-E, controlled comparisons, isolated state, recovery and export",
+    "review": null,
+    "tests": [],
+    "commit": null,
+    "integration": "pending",
+    "limitations": []
+  },
+  {
+    "id": "W",
+    "agent": "workstation",
+    "dependencies": [
+      "X"
+    ],
+    "status": "planned",
+    "acceptance": "Functional local research UI, controls, state, comparisons and downloads",
+    "review": null,
+    "tests": [],
+    "commit": null,
+    "integration": "pending",
+    "limitations": []
+  },
+  {
+    "id": "Q",
+    "agent": "QA and scientific review",
+    "dependencies": [
+      "W"
+    ],
+    "status": "planned",
+    "acceptance": "Fresh clone, offline replication, security, browser and full tests",
+    "review": null,
+    "tests": [],
+    "commit": null,
+    "integration": "pending",
+    "limitations": []
+  }
+]
