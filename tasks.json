@@ -21,8 +21,8 @@
     "tests": [
       "1 passed, locked fresh sync, build, lint, type check, pip-audit clean"
     ],
-    "commit": null,
-    "integration": "approved",
+    "commit": "60184316a2deeffe3988622ce0683b53484d8ce6",
+    "integration": "merged",
     "limitations": [
       "Common secret patterns only"
     ]
@@ -31,37 +31,85 @@
     "id": "U",
     "agent": "audit",
     "dependencies": [],
-    "status": "active",
+    "status": "verified",
     "acceptance": "Pin upstream license and tag, exercise representative upstream tests",
-    "review": null,
-    "tests": [],
-    "commit": null,
-    "integration": "pending",
-    "limitations": []
+    "review": {
+      "reviewer": "lead",
+      "rubric": [
+        25,
+        20,
+        14,
+        14,
+        10,
+        9,
+        5
+      ],
+      "total": 97
+    },
+    "tests": [
+      "196 passed, 11 Trio variants skipped, two privacy checks confirmed"
+    ],
+    "commit": "e9267540e63e848c5cef7543206e1521bfe39b88",
+    "integration": "merged",
+    "limitations": [
+      "Upstream subset, not full suite"
+    ]
   },
   {
     "id": "R",
     "agent": "research",
     "dependencies": [],
-    "status": "active",
+    "status": "verified",
     "acceptance": "Verify literature, code and dataset rights, methodological cautions",
-    "review": null,
-    "tests": [],
-    "commit": null,
-    "integration": "pending",
-    "limitations": []
+    "review": {
+      "reviewer": "lead",
+      "rubric": [
+        24,
+        18,
+        15,
+        15,
+        10,
+        10,
+        5
+      ],
+      "total": 97
+    },
+    "tests": [
+      "26 reachable sources, 7 tip hashes independently matched"
+    ],
+    "commit": "38398ddf26941b1ccd2a8543fb88b3dcac637314",
+    "integration": "merged",
+    "limitations": [
+      "Targeted narrative review"
+    ]
   },
   {
     "id": "H",
     "agent": "methods",
     "dependencies": [],
-    "status": "active",
+    "status": "verified",
     "acceptance": "Check publisher license and numeric human benchmark transcription",
-    "review": null,
-    "tests": [],
-    "commit": null,
-    "integration": "pending",
-    "limitations": []
+    "review": {
+      "reviewer": "lead",
+      "rubric": [
+        25,
+        19,
+        14,
+        14,
+        10,
+        10,
+        5
+      ],
+      "total": 97
+    },
+    "tests": [
+      "1 passed, CSV re-extracted, nine EV ties independently confirmed"
+    ],
+    "commit": "dc6f7d5d36535002f5902e04d3cd57fd37f43e69",
+    "integration": "merged",
+    "limitations": [
+      "Aggregate data only"
+    ]
   },
   {
     "id": "K",

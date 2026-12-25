@@ -10,3 +10,12 @@ supported the requested model and effort. Worker launches select both
 explicitly. The orchestrator permits three workers plus supervisor and no
 per-worker service tier control. Actual serving tier cannot be verified.
 Roles rotate across independent worktrees and separate reviews.
+
+## Milestone 0
+
+F, R, H and U merged after independent checks. See docs/UPSTREAM.md,
+RESEARCH.md and docs/HUMAN.md. The installed wheel avoids a metric registry
+failure seen with a bare upstream source path. A hidden-content canary in an
+offline fixture remained in native Inspect sample logs. Restrict native
+traces to offline fixtures. Recomputed the nine exact EV ties before data
+integration. The ledger stores scores in AGENTS.md rubric order.
