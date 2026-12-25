@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cognitionlab"
+version = "0.1.0"
+description = "Controlled cognitive architecture experiments with Inspect AI"
+requires-python = ">=3.12,<3.15"
+license = "MIT"
+readme = "README.md"
+dependencies = [
+  "inspect-ai==0.3.298",
+  "pydantic==2.14.4",
+  "numpy>=2.2,<3",
+  "scipy==1.18.1",
+  "fastapi==0.168.5",
+  "uvicorn==0.58.0",
+]
+
+[project.optional-dependencies]
+providers = ["openai==3.76.1", "anthropic==2.25.0", "google-genai==3.12.0"]
+
+[dependency-groups]
+dev = [
+  "ruff==0.17.8", "mypy==2.5.0", "pytest==9.2.0", "pytest-asyncio==1.5.0",
+  "playwright==1.66.1", "httpx>=0.28",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src"]
+markers = ["browser: requires Playwright Chromium", "live: explicitly authorized external API smoke"]
+
+[tool.ruff]
+line-length = 96
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = true
