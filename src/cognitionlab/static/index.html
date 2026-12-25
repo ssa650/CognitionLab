@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>CognitionLab · Workstation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-20%20-20%2040%2040%22%20fill%3D%22none%22%20stroke%3D%22%23444ec2%22%20stroke-width%3D%222%22%3E%3Cellipse%20rx%3D%228%22%20ry%3D%2218%22/%3E%3Cellipse%20rx%3D%228%22%20ry%3D%2218%22%20transform%3D%22rotate%2860%29%22/%3E%3Cellipse%20rx%3D%228%22%20ry%3D%2218%22%20transform%3D%22rotate%28120%29%22/%3E%3Ccircle%20r%3D%222.8%22%20fill%3D%22%23444ec2%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to experiment</a>
+  <aside id="rail" aria-label="Lab navigation">
+    <div class="brand">
+      <svg viewBox="-20 -20 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+        <ellipse rx="8" ry="18"></ellipse><ellipse rx="8" ry="18" transform="rotate(60)"></ellipse>
+        <ellipse rx="8" ry="18" transform="rotate(120)"></ellipse>
+        <circle r="2.8" fill="currentColor" stroke="none"></circle>
+      </svg>
+      CognitionLab
+      <button class="mobile" id="dismiss" aria-label="Close navigation">×</button>
+    </div>
+    <nav aria-label="New experiment">
+      <h2 class="eyebrow">Experiments</h2>
+      <div id="studies"></div>
+    </nav>
+    <section id="archive" aria-label="Saved runs">
+      <div class="between">
+        <h2 class="eyebrow">Run history</h2>
+        <button id="refresh" aria-label="Refresh run history" title="Refresh run history">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M16.8 8A7 7 0 1 0 16 14M17 3v5h-5"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="history"></div>
+    </section>
+    <footer><span class="dot"></span> Local workspace <span class="engine">Inspect AI</span></footer>
+  </aside>
+  <div id="shade" hidden></div>
+  <main id="main" tabindex="-1">
+    <header>
+      <button id="menu" class="mobile" aria-label="Open navigation" aria-controls="rail" aria-expanded="false">
+        <svg width="22" height="22" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5H20M2 11H20M2 17H20"></path></svg>
+      </button>
+      <span class="crumb">Workspace</span><span class="separator" aria-hidden="true">/</span>
+      <strong class="brand-small">CognitionLab</strong>
+      <strong id="page">Experiment setup</strong>
+      <div id="mode"></div>
+      <button id="jump" hidden class="link">Run plan ↓</button>
+    </header>
+    <div id="surface">
+      <div id="alert" role="alert" hidden></div>
+      <div class="hero">
+        <div>
+          <div class="eyebrow" id="code"></div>
+          <h1 id="title" tabindex="-1">Opening workspace…</h1>
+          <p id="intro"></p>
+        </div>
+        <svg id="pattern" viewBox="-128 -62 256 124" aria-hidden="true"></svg>
+      </div>
+      <div id="workspace"></div>
+      <noscript>Enable JavaScript to configure and review local runs.</noscript>
+    </div>
+  </main>
+</body>
+</html>
