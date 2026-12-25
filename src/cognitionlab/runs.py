@@ -33,7 +33,7 @@ def digest(text: str) -> str:
 def fingerprint() -> dict:
     package = Path(__file__).parent
     files = sorted(package.glob("*.py")) + sorted(package.glob("data/*.csv"))
-    providers = {}
+    providers: dict[str, str | None] = {}
     for name in ("openai", "anthropic", "google-genai"):
         try:
             providers[name] = version(name)
