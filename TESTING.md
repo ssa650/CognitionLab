@@ -7,6 +7,7 @@ uv sync --python 3.12 --locked --extra providers
 uv run --no-sync ruff format --check .
 uv run --no-sync ruff check .
 uv run --no-sync mypy src
+uv run --no-sync playwright install --only-shell chromium
 uv run --no-sync pytest -m 'not live'
 uv build
 ```
@@ -14,3 +15,19 @@ uv build
 The default tests exercise offline fixtures. Investigate unexpected network
 requests, failing comparisons and skipped browser coverage. Never provide
 production credentials to CI.
+
+Install Chromium before the full pytest command above.
+
+```sh
+uv run --no-sync playwright install --only-shell chromium
+uv run --no-sync pytest -m 'not live and not browser'
+uv run --no-sync pytest -m browser
+uv run --no-sync python scripts/reproduce.py
+```
+
+Run the browser tests on a machine with Chromium dependencies installed.
+Linux CI installs them with Playwright. The GitHub workflow runs the combined
+non-live suite, format, lint, mypy on package sources, build, a limited
+credential-pattern check and pip-audit on exported dependencies. The audit
+needs network access. See [upstream coverage](docs/UPSTREAM.md) and the
+[opt-in live test](docs/RUNTIME.md). No live provider is required for CI.
