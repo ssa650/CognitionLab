@@ -19,3 +19,16 @@ failure seen with a bare upstream source path. A hidden-content canary in an
 offline fixture remained in native Inspect sample logs. Restrict native
 traces to offline fixtures. Recomputed the nine exact EV ties before data
 integration. The ledger stores scores in AGENTS.md rubric order.
+
+## Milestones 1–4
+
+Runtime, memory, control, statistics and protocol reviews passed. The first
+runtime review exposed duplicate JSON keys, missing model choices and
+cache-accounting omissions. The rerun included all three corrections.
+Experiment C originally exhausted a six-call budget. Its template now
+reserves eight calls across every arm. A regression distinguishes attempted
+from realized verification. Fixed-plan controls, assigned disruption
+denominators and complete-report Brier scores reflect scientific review.
+CI passed through 3145c90 (113 offline tests). The concurrent README-only
+origin/main initialization at 7ca4aec has been preserved on integration.
+See docs/PROTOCOLS.md for scope and sampling limitations.

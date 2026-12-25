@@ -118,13 +118,29 @@
       "F",
       "U"
     ],
-    "status": "planned",
+    "status": "verified",
     "acceptance": "Bounded Inspect execution, opt-in providers, sanitized telemetry and offline double",
-    "review": null,
-    "tests": [],
-    "commit": null,
-    "integration": "pending",
-    "limitations": []
+    "review": {
+      "reviewer": "audit",
+      "rubric": [
+        24,
+        19,
+        15,
+        14,
+        9,
+        9,
+        5
+      ],
+      "total": 95
+    },
+    "tests": [
+      "12 non-live tests in runtime branch, plus timeout, malformed and cache probes. 88 non-live integrated"
+    ],
+    "commit": "1aafd949d0be688e3575d2344373e7624c909554",
+    "integration": "merged",
+    "limitations": [
+      "Live provider tests opt-in. Cost is an estimate"
+    ]
   },
   {
     "id": "M",
@@ -132,13 +148,29 @@
     "dependencies": [
       "R"
     ],
-    "status": "planned",
+    "status": "verified",
     "acceptance": "Working, episodic, semantic and procedural memory, retrieval and consolidation",
-    "review": null,
-    "tests": [],
-    "commit": null,
-    "integration": "pending",
-    "limitations": []
+    "review": {
+      "reviewer": "lead",
+      "rubric": [
+        24,
+        19,
+        14,
+        14,
+        9,
+        10,
+        5
+      ],
+      "total": 95
+    },
+    "tests": [
+      "22 tests, 100 additional temporal reads. 45 integrated. Type correction 8d1b8f5 retested"
+    ],
+    "commit": "7034d0afa0c938210fc0d2165eabba67085f4b2c",
+    "integration": "merged",
+    "limitations": [
+      "Lexical vectors and extractive summaries"
+    ]
   },
   {
     "id": "G",
@@ -146,13 +178,29 @@
     "dependencies": [
       "U"
     ],
-    "status": "planned",
+    "status": "verified",
     "acceptance": "Hierarchical goals, revision, attention, confidence, affect and verification",
-    "review": null,
-    "tests": [],
-    "commit": null,
-    "integration": "pending",
-    "limitations": []
+    "review": {
+      "reviewer": "lead",
+      "rubric": [
+        24,
+        19,
+        14,
+        14,
+        10,
+        10,
+        5
+      ],
+      "total": 96
+    },
+    "tests": [
+      "33 tests and 78 integrated"
+    ],
+    "commit": "9225d9e555d110c970b52c575797e78598207593",
+    "integration": "merged",
+    "limitations": [
+      "Finite state route plans"
+    ]
   },
   {
     "id": "S",
@@ -160,13 +208,29 @@
     "dependencies": [
       "H"
     ],
-    "status": "planned",
+    "status": "verified",
     "acceptance": "Behavioral adapter, separate human agreement, cluster-aware inference and Holm",
-    "review": null,
-    "tests": [],
-    "commit": null,
-    "integration": "pending",
-    "limitations": []
+    "review": {
+      "reviewer": "lead",
+      "rubric": [
+        25,
+        19,
+        15,
+        14,
+        10,
+        9,
+        5
+      ],
+      "total": 97
+    },
+    "tests": [
+      "22 data and statistics tests. Five cluster probe p=0.0625 verified. 23 integrated"
+    ],
+    "commit": "b10bf9e740eab90bced96a5f039b9c9fdbd21745",
+    "integration": "merged",
+    "limitations": [
+      "Cluster intervals condition on observed frequencies"
+    ]
   },
   {
     "id": "X",
@@ -175,9 +239,11 @@
       "K",
       "M",
       "G",
-      "S"
+      "S",
+      "X1",
+      "L"
     ],
-    "status": "planned",
+    "status": "active",
     "acceptance": "Runnable A-E, controlled comparisons, isolated state, recovery and export",
     "review": null,
     "tests": [],
@@ -191,7 +257,7 @@
     "dependencies": [
       "X"
     ],
-    "status": "planned",
+    "status": "active",
     "acceptance": "Functional local research UI, controls, state, comparisons and downloads",
     "review": null,
     "tests": [],
@@ -212,5 +278,68 @@
     "commit": null,
     "integration": "pending",
     "limitations": []
+  },
+  {
+    "id": "L",
+    "agent": "research",
+    "dependencies": [
+      "M"
+    ],
+    "acceptance": "Local LongMemEval diagnostic with label stripping and temporal ordering",
+    "status": "verified",
+    "review": {
+      "reviewer": "lead",
+      "rubric": [
+        24,
+        19,
+        14,
+        14,
+        10,
+        9,
+        5
+      ],
+      "total": 95
+    },
+    "tests": [
+      "18 synthetic adapter tests, 106 integrated. 500 synthetic items accepted"
+    ],
+    "commit": "40b50bb449392e70b8b9c7330ea7d367eed63349",
+    "integration": "merged",
+    "limitations": [
+      "Choice adaptation only, no third-party conversations included"
+    ]
+  },
+  {
+    "id": "X1",
+    "agent": "lead",
+    "dependencies": [
+      "K",
+      "M",
+      "G",
+      "S"
+    ],
+    "acceptance": "Controlled protocol, stimulus, executable simulation, scoring and paired schedule for all five studies",
+    "status": "verified",
+    "review": {
+      "reviewer": "audit",
+      "rubric": [
+        24,
+        18,
+        14,
+        14,
+        10,
+        10,
+        5
+      ],
+      "total": 95
+    },
+    "tests": [
+      "7 protocol tests, reviewer checked both splits, 113 integrated"
+    ],
+    "commit": "fed3a92981239c538241f06ce87fb32eb3ea64df",
+    "integration": "merged",
+    "limitations": [
+      "Synthetic study sets A-D have low statistical resolution"
+    ]
   }
 ]
