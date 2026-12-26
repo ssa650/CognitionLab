@@ -187,6 +187,14 @@ class Session:
             raise Halt("error", "provider_failure") from None
         finally:
             call["seconds"] = time.perf_counter() - start
+        # ModelOutput can resolve a provider alias. Keep only identifier-shaped labels.
+        call["reported_model"] = (
+            result.model
+            if re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,199}", result.model)
+            and "//" not in result.model
+            and ".." not in result.model
+            else None
+        )
         u = result.usage
         if u is not None:
             call["usage"] = {
@@ -236,8 +244,9 @@ def evaluate(
     if not offline:
         # Do not create native sample transcripts for untrusted provider output.
         async def live() -> None:
-            for key in keys:
-                await execute(key, model)
+            async with model:
+                for key in keys:
+                    await execute(key, model)
 
         asyncio.run(live())
         return

@@ -35,3 +35,11 @@ The optional smoke test reads an engine JSON string from LAB_LIVE_MODEL and
 a positive dollar ceiling up to 0.05 from LAB_SMOKE_USD. Set credentials for
 that model separately. Run `uv run --no-sync pytest -m live` only with consent.
 Cache reads and writes count at the supplied input rate when reported separately.
+
+The allowlist authorizes a model ID only. Review the launcher's provider
+base URL overrides, Inspect defaults, proxies and credentials separately.
+Even an Ollama ID can point beyond localhost. When Inspect returns a
+model label in the expected identifier format, the call record includes
+`reported_model`. Providers may echo an alias. This cannot prove a specific
+backend revision. Live model clients close when the block ends, including
+when an episode fails.
