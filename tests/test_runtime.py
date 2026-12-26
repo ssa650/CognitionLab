@@ -159,3 +159,35 @@ async def test_empty_duplicate_and_cache_usage():
             await session.ask("turn", [], ["left"])
     assert (await session.ask("turn", [], ["left"])).answer == "left"
     assert session.calls[-1]["estimated_usd"] == pytest.approx(22 / 1e6)
+
+
+def test_provider_context_closes_on_interruption(tmp_path, monkeypatch):
+    from unittest.mock import AsyncMock
+
+    model = connect(Engine(), fixture)
+    close = AsyncMock()
+    monkeypatch.setattr(model.api, "aclose", close)
+
+    async def fail(key, active):
+        session = Session(Engine(), Limits(), active, 42)
+        await session.ask("turn", [], ["left"])
+        assert session.calls[0]["reported_model"] == "mockllm/cognitionlab"
+        raise RuntimeError("interruption")
+
+    with pytest.raises(RuntimeError, match="interruption"):
+        evaluate(["one"], model, fail, tmp_path, offline=False)
+    close.assert_awaited_once()
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.asyncio
+async def test_invalid_reported_label_keeps_only_the_decision():
+    outputs = [
+        ModelOutput.from_content(label, '{"answer":"left"}')
+        for label in ["https://example.invalid/private", "../foo", "nested/../private"]
+    ]
+    model = get_model("mockllm/fixture", custom_outputs=outputs, memoize=False)
+    session = Session(Engine(), Limits(), model, 42)
+    for _ in range(3):
+        assert (await session.ask("turn", [], ["left"])).answer == "left"
+        assert session.calls[-1]["reported_model"] is None
