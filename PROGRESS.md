@@ -32,3 +32,63 @@ denominators and complete-report Brier scores reflect scientific review.
 CI passed through 3145c90 (113 offline tests). The concurrent README-only
 origin/main initialization at 7ca4aec has been preserved on integration.
 See docs/PROTOCOLS.md for scope and sampling limitations.
+
+## Milestone 5 and verification
+
+The loopback workstation and CLI share stored configurations, episode
+checkpoints and analysis. A reviewer exercised pause and resume, inspected
+a saved A episode, and downloaded configurations, manifests, rows and
+summary JSON. Browser selectors in the first iteration were ambiguous.
+The corrected tests use accessible control roles and names. Three Chromium
+tests passed independently. The 122-test integrated workstation checkpoint
+and the replication documentation checkpoint passed hosted CI.
+
+The upstream provider smoke check uses Inspect's OpenAI-compatible
+transport and a local HTTP fixture. Credential absence and model opt-in
+are checked before launching. Factory tests use fake credentials and deny
+socket connections. SDK clients need asynchronous cleanup. No hosted model
+performance, billing, endpoint configuration or seed determinism has been
+established. Do not infer human-level reasoning from these fixtures.
+
+Security review corrected two accounting and validation issues. Unknown
+usage now retains its full estimated reservation and request validation
+errors omit rejected inputs. The runner stores one transaction per episode.
+An attempted resume while source files were being edited correctly rejected
+a changed fingerprint. A clean restart with matching sources passed.
+
+### Next research steps
+
+1. Freeze hypotheses and construct new independent, sufficiently powered
+   stimulus families before confirmatory analysis. Vary evidence position
+   and delay independently of memory architecture.
+2. Compare fixed and adaptive routes with a reminder-only control, then
+   repeat with equal realized inference usage. Report both exposure and
+   success, including trials that never reached the obstruction.
+3. Calibrate against randomized and always-first gamble choices before
+   comparing models with held-out human observations. Include participant
+   uncertainty only with suitable licensed individual-level evidence.
+
+See tasks.json for reviewer identities, rubric subscores, limitations and
+feature revisions. Use the GitHub Actions run attached to the checked-out
+revision for CI status. The concurrent main initialization remains intact.
+
+## Milestone 6
+
+[CI on the release code](https://github.com/ssa650/CognitionLab/actions/runs/51868019692)
+passed on 2796626. It ran 137 tests with one paid smoke test deselected,
+checked formatting and lint, type-checked 12 package sources, built the
+wheel and source archive, scanned common secret formats and reported no
+known vulnerabilities in the dependency audit. The wheel includes the
+static workstation and both human-data files. These checks cannot rule
+out all defects. The upstream test subset is reported separately.
+
+In a separate clone of integration, the base install used
+`uv sync --locked --python 3.12` without provider extras. With uv offline,
+`python scripts/reproduce.py` ran 84 A episodes twice, comparing every
+non-latency field in each pair. All matched. The fixture solved 12/12
+with full history and 2/12 without history, where it always chose unknown.
+In the 32-episode development E check, both arms always chose the first
+position. Counterbalancing yielded mean agreement 0.90 with the human
+frequencies and 0.625 expected-value accuracy. This illustrates why agreement
+requires a position-bias control. These numbers characterize the programmed
+fixture alone.

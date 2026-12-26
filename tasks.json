@@ -243,41 +243,107 @@
       "X1",
       "L"
     ],
-    "status": "active",
+    "status": "verified",
     "acceptance": "Runnable A-E, controlled comparisons, isolated state, recovery and export",
-    "review": null,
-    "tests": [],
-    "commit": null,
-    "integration": "pending",
-    "limitations": []
+    "review": {
+      "reviewer": "audit",
+      "rubric": [
+        24,
+        19,
+        14,
+        14,
+        9,
+        9,
+        4
+      ],
+      "total": 93
+    },
+    "tests": [
+      "5 runner tests, independent interrupted transaction, redaction and spend guard tests. 118 integrated. Type correction e3b63a3 verified"
+    ],
+    "commit": "13df35b0b7e061300365bbe5ab996ec2421469e7",
+    "integration": "merged",
+    "limitations": [
+      "POSIX lock. Interrupted uncheckpointed paid calls require reconciliation"
+    ]
   },
   {
     "id": "W",
-    "agent": "workstation",
+    "agent": "methods (workstation role)",
     "dependencies": [
       "X"
     ],
-    "status": "active",
+    "status": "verified",
     "acceptance": "Functional local research UI, controls, state, comparisons and downloads",
-    "review": null,
-    "tests": [],
-    "commit": null,
-    "integration": "pending",
-    "limitations": []
+    "review": {
+      "reviewer": "lead",
+      "rubric": [
+        24,
+        19,
+        14,
+        14,
+        10,
+        9,
+        5
+      ],
+      "total": 95
+    },
+    "tests": [
+      "3 browser tests independently passed, CLI inspected saved A retrieval. 32 unique E jobs after pause and resume"
+    ],
+    "commit": "db06a42cd34f572beb9202e79dbb0aa31fcd4444",
+    "integration": "merged",
+    "limitations": [
+      "Chromium checks. Single user local service"
+    ]
   },
   {
     "id": "Q",
-    "agent": "QA and scientific review",
+    "agent": "audit and lead",
     "dependencies": [
-      "W"
+      "D",
+      "P",
+      "W",
+      "K2"
     ],
-    "status": "planned",
+    "status": "verified",
     "acceptance": "Fresh clone, offline replication, security, browser and full tests",
-    "review": null,
-    "tests": [],
-    "commit": null,
-    "integration": "pending",
-    "limitations": []
+    "review": {
+      "reviewer": "lead",
+      "rubric": [
+        25,
+        19,
+        14,
+        15,
+        10,
+        9,
+        4
+      ],
+      "total": 96
+    },
+    "tests": [
+      "13 regressions independently passed. CI 51868019692 ran 137 non-live tests. Clean checkout replicated A twice with all 84 paired rows equal apart from timing"
+    ],
+    "commit": "2b417b0ec5dc5742ee63eb1eecc9a7110122f3cc",
+    "integration": "merged",
+    "limitations": [
+      "Constructed provider clients offline. Hosted smoke deliberately excluded. Scientific scope is exploratory"
+    ],
+    "final_review": {
+      "reviewer": "research",
+      "rubric": [
+        24,
+        20,
+        14,
+        14,
+        9,
+        10,
+        5
+      ],
+      "total": 96,
+      "code_revision": "279662670b1e5810a9df6f9e26d9174ac1b63800",
+      "scope": "Research preview. Verified 168 fresh-clone SQLite records and archive agreement, 84 deterministic pairs, E estimates, package evidence and upstream notices."
+    }
   },
   {
     "id": "L",
@@ -340,6 +406,112 @@
     "integration": "merged",
     "limitations": [
       "Synthetic study sets A-D have low statistical resolution"
+    ],
+    "scientific_review": {
+      "reviewer": "research",
+      "rubric": [
+        24,
+        18,
+        14,
+        14,
+        10,
+        9,
+        5
+      ],
+      "total": 94,
+      "tests": "Both splits, seven probes and all five paired schedules"
+    }
+  },
+  {
+    "id": "P",
+    "agent": "audit",
+    "dependencies": [
+      "K"
+    ],
+    "acceptance": "Prove transport, opt-in and validated usage at a loopback HTTP endpoint",
+    "status": "verified",
+    "review": {
+      "reviewer": "lead",
+      "rubric": [
+        25,
+        20,
+        15,
+        14,
+        10,
+        9,
+        4
+      ],
+      "total": 97
+    },
+    "tests": [
+      "One real SDK test against local HTTP responses. 119 integrated"
+    ],
+    "commit": "01bc8482216d1d1db96f7fcdc6ef938a7f7789dd",
+    "integration": "merged",
+    "limitations": [
+      "No paid API called"
+    ]
+  },
+  {
+    "id": "D",
+    "agent": "lead",
+    "dependencies": [
+      "X",
+      "W"
+    ],
+    "acceptance": "Installation and replication instructions with executable deterministic comparison",
+    "status": "verified",
+    "review": {
+      "reviewer": "research",
+      "rubric": [
+        25,
+        19,
+        14,
+        14,
+        10,
+        10,
+        5
+      ],
+      "total": 97
+    },
+    "tests": [
+      "Offline A twice, 84 matched rows excluding latency, verified CLI, links, format"
+    ],
+    "commit": "6f88cf1bd26932044758e6a1830cb655762a0d0a",
+    "integration": "merged",
+    "limitations": [
+      "Synthetic benchmark, no model conclusions"
+    ]
+  },
+  {
+    "id": "K2",
+    "agent": "lead",
+    "dependencies": [
+      "K",
+      "P"
+    ],
+    "acceptance": "Close live provider transports on errors and record only identifier-shaped returned model labels",
+    "status": "verified",
+    "review": {
+      "reviewer": "audit",
+      "rubric": [
+        24,
+        19,
+        15,
+        14,
+        10,
+        10,
+        5
+      ],
+      "total": 97
+    },
+    "tests": [
+      "12 scoped tests plus one provider-label regression. Async closure tested under interruption"
+    ],
+    "commit": "8cde65ecf8e6fcf2749325747a9c87a168fe5698",
+    "integration": "merged",
+    "limitations": [
+      "An identifier cannot prove an immutable backend revision"
     ]
   }
 ]
