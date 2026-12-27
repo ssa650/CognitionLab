@@ -92,3 +92,15 @@ position. Counterbalancing yielded mean agreement 0.90 with the human
 frequencies and 0.625 expected-value accuracy. This illustrates why agreement
 requires a position-bias control. These numbers characterize the programmed
 fixture alone.
+
+## Offline evidence analysis
+
+[Revision 9664a5c](https://github.com/ssa650/CognitionLab/commit/9664a5c575c63858f2d5fbc1aa13bd1f858c381b)
+added [question and presentation comparisons](docs/EVIDENCE.md). Ten unit
+tests cover reduced numeric measurements and probability row edits. Independent
+review caught excess mass near saturation for float32, numerical underflow
+of a small sign-test tail and permissive log-probability input. Retesting
+included the smallest nonzero binary64 probability. The review score was
+96/100. The merged offline suite passed 147 tests with one live test excluded.
+Formatting, lint, type checks, the offline build and push CI passed.
+The fixtures exercise arithmetic, with no empirical result implied.

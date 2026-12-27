@@ -513,5 +513,37 @@
     "limitations": [
       "An identifier cannot prove an immutable backend revision"
     ]
+  },
+  {
+    "id": "EVID",
+    "agent": "lead",
+    "dependencies": [
+      "F",
+      "S"
+    ],
+    "status": "verified",
+    "acceptance": "Analyze supplied crossed measurements by family, preserve tied predictions and margins, and separate attention mass from conditional transfer",
+    "review": {
+      "reviewer": "research",
+      "rubric": [
+        25,
+        19,
+        14,
+        14,
+        10,
+        9,
+        5
+      ],
+      "total": 96
+    },
+    "tests": [
+      "10 synthetic measurement tests. Independent checks on 225 quartets, 324 exact tails and intervals, 12150 rational and 3000 saturated float32 transports. 147 offline tests passed on integration and the push workflow succeeded."
+    ],
+    "commit": "9664a5c575c63858f2d5fbc1aa13bd1f858c381b",
+    "integration": "merged",
+    "limitations": [
+      "No checkpoint is invoked by the analysis and the user must verify the supplied token identities and complete competitor coverage.",
+      "A score interaction is not a mechanistic or localization claim."
+    ]
   }
 ]

@@ -12,3 +12,11 @@
 
 K, M, G and S can develop against separate interfaces. X consumes them.
 W consumes X. See tasks.json for package ownership and specific gates.
+
+## Evidence localization
+
+The [offline analysis](docs/EVIDENCE.md) accepts matched next-token scores.
+Open questions include whether a score identifies a source when the query
+changes but the story stays fixed, whether simpler text retrieval matches it
+and whether changing an internal readout changes answer quality. Separately
+track single-question accuracy, paired ordering and causal interventions.
