@@ -31,3 +31,8 @@ non-live suite, format, lint, mypy on package sources, build, a limited
 credential-pattern check and pip-audit on exported dependencies. The audit
 needs network access. See [upstream coverage](docs/UPSTREAM.md) and the
 [opt-in live test](docs/RUNTIME.md). No live provider is required for CI.
+
+Run `uv run --no-sync pytest tests/test_evidence.py` for the synthetic
+question and presentation checks. The tests cover crossed effects,
+zero-mass boundaries, family weighting, exact sign inference and malformed
+inputs. They do not demonstrate recall, localization or transfer.

@@ -10,3 +10,6 @@
 - Fit interventions to CoALA's separable state and actions. Keep computation
   and correctness separate from behavioral similarity. Avoid assuming that
   response accuracy implies human-like mechanisms.
+- Analyze next-token evidence from supplied numeric measurements offline.
+  Provider availability of complete distributions and hidden states varies.
+  Keep model-specific forward passes separate from the statistical routines.

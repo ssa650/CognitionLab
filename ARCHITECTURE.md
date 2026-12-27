@@ -54,3 +54,12 @@ implement an environment transition function, specify failure handling and
 clusters, test for target leakage and add an explicit configuration choice.
 Use a new run for each revised protocol. Changing study code invalidates
 old checkpoints for resume.
+
+## Evidence measurements
+
+The offline [evidence analysis](docs/EVIDENCE.md) accepts a frozen set of
+four matched next-token observations per case. Extraction of vocabulary
+scores, group-level summaries and a numerical attention intervention are
+separate operations. The intervention has no model access and requires an
+independently instrumented model to measure its effects. The existing Inspect
+runner and live-provider policy are unchanged.

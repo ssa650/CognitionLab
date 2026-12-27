@@ -12,9 +12,21 @@ from .runs import Run, encode
 def main() -> None:
     parser = argparse.ArgumentParser(prog="cognitionlab")
     parser.add_argument(
-        "action", choices=["template", "estimate", "run", "resume", "stop", "status", "serve"]
+        "action",
+        choices=[
+            "template",
+            "estimate",
+            "run",
+            "resume",
+            "stop",
+            "status",
+            "serve",
+            "evidence",
+        ],
     )
-    parser.add_argument("target", nargs="?", help="Study A-E, config JSON path or run ID")
+    parser.add_argument(
+        "target", nargs="?", help="Study A-E, config or evidence JSON path, or run ID"
+    )
     parser.add_argument("--root", type=Path, default=Path("runs"))
     parser.add_argument(
         "--longmem", type=Path, help="authorized local LongMemEval JSON for study A"
@@ -39,6 +51,20 @@ def main() -> None:
         return
     if not args.target:
         parser.error("specify a study, config or run ID")
+    if args.action == "evidence":
+        from .evidence import parse_evidence
+
+        try:
+            path = Path(args.target)
+            if not path.is_file():
+                parser.error("specify a regular file of scored evidence")
+            with path.open("rb") as f:
+                payload = f.read(16 * 1024 * 1024 + 1)
+            result = parse_evidence(payload).report()
+        except (OSError, ValueError, RecursionError):
+            parser.error("invalid evidence file, see docs/EVIDENCE.md")
+        print(encode(result))
+        return
     if args.action in ("template", "estimate", "run"):
         study = templates().get(args.target)
         if not study:

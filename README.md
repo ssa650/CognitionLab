@@ -63,6 +63,10 @@ before enabling provider access. Inspect provider support varies.
 
 ## Research and extension
 
+Use the [offline evidence analysis](docs/EVIDENCE.md) to measure how the
+same editing change affects two questions and check answer margins against
+the strongest competing token. A local arithmetic example is included.
+
 - [Literature and upstream rights](RESEARCH.md) · [Inspect version audit](docs/UPSTREAM.md)
 - [Human reference data](docs/HUMAN.md) · [LongMemEval adaptation](docs/LONGMEM.md)
 - [Architecture](ARCHITECTURE.md) · [Memory](docs/MEMORY.md) · [Controller](docs/CONTROL.md)
